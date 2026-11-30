@@ -50,6 +50,9 @@ func (s *CollectionStore) CreateDesiredSchedule(ctx context.Context, desired dom
 		return domain.DesiredSchedule{}, err
 	}
 	op, _ := domain.ReviewedCollectionOperation(desired.Operation)
+	if desired.Operation == domain.OperationGPUProcessObservations {
+		return domain.DesiredSchedule{}, fmt.Errorf("GP-06e SSH polling has been retired")
+	}
 	if desired.Revision != 0 || desired.Mode != domain.SchedulingDurable || op.Query != "" {
 		return domain.DesiredSchedule{}, fmt.Errorf("new typed schedules require revision zero and durable mode; Prometheus schedules require legacy import")
 	}

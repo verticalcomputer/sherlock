@@ -51,7 +51,7 @@ type AgentlessSSHPolicy struct {
 }
 
 type AgentlessSSHConfig struct {
-	// SSHRole is diagnostics by default; GPU observations use gpu-process.
+	// SSHRole defaults to diagnostics.
 	SSHRole        string
 	ClusterID      string
 	Executable     ExecutableIdentity

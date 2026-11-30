@@ -22,17 +22,6 @@
     "maximum_output_bytes": 4194304
   },
   {
-    "id": "gpu.host_stats",
-    "version": "1.0.0",
-    "arguments": [
-      "--query-gpu=uuid,temperature.gpu,power.draw,memory.used",
-      "--format=csv,noheader,nounits"
-    ],
-    "output_schema": "nvidia.host_stats.v1",
-    "privileged": false,
-    "maximum_output_bytes": 1048576
-  },
-  {
     "id": "gpu.inventory",
     "version": "1.0.0",
     "arguments": [

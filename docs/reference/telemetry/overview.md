@@ -4,7 +4,8 @@ This reference describes the resident monitoring boundary and remaining design
 requirements. The [current status](../../../next.md) separates implemented
 behavior from release and live qualification. GP-06f is step 4 of the
 [implementation sequence](../../../implementation.md); canary qualification is
-step 5. GP-06e retains its separately recorded legacy SSH acceptance.
+step 5. GP-06e recurring SSH polling is retired. Historical results retain
+their original format and coverage limits.
 
 Implemented foundations include signed batches, node-bound enrollment, protected
 CSR relay/import, node mTLS, durable node/gateway queues, cloud history, fair
@@ -139,7 +140,8 @@ Exact-candidate publication review and publication precede general fleet rollout
    before the run; measured impact must meet them. No workload interruption is
    assumed from design alone. Verify independent source coverage and uninstall.
 
-Retire routine SSH per node only after all required replacement fields, event
-coverage where required, identity, freshness and failure cases are verified.
-GP-06e's historical acceptance is not redefined. Later GP-23 rotation/outage/
-restore and seven-day two-cluster monitoring soak still close R1; repair remains R3.
+Qualify replacement fields, event coverage where required, identity, freshness
+and failure cases before relying on resident telemetry for health. Keep coverage
+gaps explicit where no qualified source supplies the observations. Later GP-23
+rotation, outage, restore and the seven-day two-cluster monitoring soak still
+close R1. Repair remains R3.

@@ -68,6 +68,7 @@ func ReviewedCollectionOperation(id CollectionOperationID) (CollectionOperation,
 	case OperationSlurmEvents:
 		return CollectionOperation{ID: id, Source: CollectionSourceSlurm, Schema: CollectionEventsSchema, Payload: CollectionPayloadEvents}, true
 	case OperationGPUProcessObservations:
+		// Keep the historical wire contract available for stored results and replay.
 		return CollectionOperation{ID: id, Source: CollectionSourceGPUProcess, Schema: GPUProcessCollectionSchema, Payload: CollectionPayloadGPUProcess}, true
 	}
 	for _, operation := range collectionOperations {

@@ -15,10 +15,6 @@ func PilotDefinitions(ids PilotIdentities) ([]Definition, error) {
 	if err != nil {
 		return nil, err
 	}
-	hostStatsDefinition, err := GPUHostStatsDefinition(ids.NvidiaSMI)
-	if err != nil {
-		return nil, err
-	}
 	definitions := []Definition{
 		processDefinition,
 		// M12 closes the gap the investigation loop identified: it could observe
@@ -35,7 +31,6 @@ func PilotDefinitions(ids PilotIdentities) ([]Definition, error) {
 		{ID: "gpu.ecc_counters", Version: "1.0.0", Owner: "gpu-operations", Purpose: "Read current (volatile) and lifetime (aggregate) GPU ECC error counters", SupportedCapabilities: []string{"gpu.read"}, Risk: RiskLow, ExecutablePath: ids.NvidiaSMI.Path, ExecutableSHA256: ids.NvidiaSMI.SHA256,
 			Arguments: []ArgumentToken{{Literal: "--query-gpu=index,uuid,ecc.errors.corrected.volatile.total,ecc.errors.uncorrected.volatile.total,ecc.errors.corrected.aggregate.total,ecc.errors.uncorrected.aggregate.total"}, {Literal: "--format=csv,noheader,nounits"}},
 			Targets:   TargetConstraints{Roles: []TargetRole{TargetCompute}, NamePattern: `^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`, MaximumCount: 64}, Limits: Limits{TimeoutSeconds: 30, MaximumOutputBytes: 4 << 20, MaximumConcurrency: 8}, OutputSchema: "nvidia.ecc_counters.v1"},
-		hostStatsDefinition,
 		{ID: "gpu.inventory", Version: "1.0.0", Owner: "gpu-operations", Purpose: "Read bounded NVIDIA GPU identity and health fields", SupportedCapabilities: []string{"gpu.read"}, Risk: RiskLow, ExecutablePath: ids.NvidiaSMI.Path, ExecutableSHA256: ids.NvidiaSMI.SHA256,
 			Arguments: []ArgumentToken{{Literal: "--query-gpu=index,uuid,name,pci.bus_id,temperature.gpu,power.draw,memory.used,ecc.errors.uncorrected.volatile.total"}, {Literal: "--format=csv,noheader,nounits"}},
 			Targets:   TargetConstraints{Roles: []TargetRole{TargetCompute}, NamePattern: `^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`, MaximumCount: 64}, Limits: Limits{TimeoutSeconds: 30, MaximumOutputBytes: 4 << 20, MaximumConcurrency: 8}, OutputSchema: "nvidia.inventory.v1"},

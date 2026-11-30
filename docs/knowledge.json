@@ -200,14 +200,6 @@
       "summary": "Runtime evidence selection, fairness, bounds and omissions."
     },
     {
-      "path": "internal/adapters/gpuprocess/testdata/synthetic-v1/README.md",
-      "kind": "reference",
-      "topics": [
-        "fixtures"
-      ],
-      "summary": "Synthetic GPU process fixture provenance."
-    },
-    {
       "path": "internal/adapters/slurm/testdata/upstream-data-parser-v0.0.40-hand-authored/README.md",
       "kind": "reference",
       "topics": [

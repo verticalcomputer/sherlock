@@ -25,7 +25,7 @@ func TestPilotDefinitionsAreValidatedExactArgv(t *testing.T) {
 	for _, definition := range definitions {
 		byID[definition.ID+"@"+definition.Version] = definition
 	}
-	if len(definitions) != 9 || len(byID) != 9 {
+	if len(definitions) != 8 || len(byID) != 8 {
 		t.Fatalf("definitions = %d unique of %d", len(byID), len(definitions))
 	}
 	privileged := byID["node.kernel_xid@1.0.0"]

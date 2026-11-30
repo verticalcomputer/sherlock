@@ -13,8 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/verticalcomputer/sherlock/internal/config"
-	"github.com/verticalcomputer/sherlock/internal/domain"
 	"github.com/verticalcomputer/sherlock/internal/gpussh"
 	"github.com/verticalcomputer/sherlock/internal/networkprobe"
 	"github.com/verticalcomputer/sherlock/internal/servicefailure"
@@ -82,15 +80,8 @@ func TestNetworkMonitorValidatesIdentityBeforeAnyNodeRead(t *testing.T) {
 	}
 }
 
-func TestReadinessAndGPUStartupRequireIndependentApproval(t *testing.T) {
+func TestNetworkReadinessRequiresIndependentApproval(t *testing.T) {
 	t.Setenv(gpussh.Environment, "")
-	cfg := config.Collector{ClusterID: "cluster", Operations: []domain.CollectionOperationID{domain.OperationGPUProcessObservations}}
-	if err := writeCollectionReadiness(io.Discard, cfg, nil); !errors.Is(err, gpussh.ErrBlocked) {
-		t.Fatalf("GPU readiness escaped operator policy: %v", err)
-	}
-	if _, _, err := buildCollectionExecutors(cfg, nil); !errors.Is(err, gpussh.ErrBlocked) {
-		t.Fatalf("ordinary GPU startup escaped policy: %v", err)
-	}
 	if err := qualifyNetworkMonitor(context.Background(), io.Discard); !errors.Is(err, gpussh.ErrBlocked) {
 		t.Fatalf("network readiness escaped policy: %v", err)
 	}

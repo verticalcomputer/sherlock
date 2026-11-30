@@ -82,7 +82,8 @@ and signing prerequisites; this status page cannot authorize a run.
    operations. Exact artifact approval is pending; it is not the next coding
    dependency. Installation, measured workload overhead, certificate lifecycle,
    outage/reconnect/restore and two-cluster soak retain their acceptance gates.
-   Retire routine SSH only after verified replacement coverage.
+   GP-06e recurring SSH polling is retired. Treat GPU-process coverage as
+   unavailable wherever no qualified source supplies it.
 
 Application progress, complete authorization/UI qualification and R1 live gates
 remain open as described in the roadmap. Repository tests, source availability
