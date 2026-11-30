@@ -26,7 +26,7 @@ func runPrometheusUpload(ctx context.Context, logger *slog.Logger, probe bool) e
 		return err
 	}
 	spool := os.Getenv("SHERLOCK_PROMETHEUS_UPLOAD_SPOOL")
-	if cfg.ClusterID == "" || !filepath.IsAbs(spool) || cfg.BCMAccessTest.Enabled || cfg.GPUProcessObservation.Enabled {
+	if cfg.ClusterID == "" || !filepath.IsAbs(spool) || cfg.BCMAccessTest.Enabled {
 		return fmt.Errorf("scheduled Prometheus upload requires a cluster, an absolute private spool, and disabled diagnostic sources")
 	}
 	local, err := url.Parse(cfg.PrometheusURL)

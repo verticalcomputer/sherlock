@@ -60,9 +60,6 @@ type Collector struct {
 	// BCMAccessTest enables the BCM-only credential access test worker. It is
 	// off by default so existing collectors never advertise the capability.
 	BCMAccessTest BCMAccessTestConfig
-	// GPUProcessObservation is a separate default-off read-only source. It has
-	// its own protected command pack, target auth and policy files.
-	GPUProcessObservation GPUProcessObservationConfig
 }
 
 // BCMAccessTestConfig binds the head-local BCM access test to one expected
@@ -128,18 +125,8 @@ func LoadCollector() (Collector, error) {
 	if cfg.BCMAccessTest, err = loadBCMAccessTest(); err != nil {
 		return Collector{}, err
 	}
-	if cfg.GPUProcessObservation, err = loadGPUProcessObservation(strings.TrimSpace(os.Getenv("SHERLOCK_CLUSTER_ID"))); err != nil {
-		return Collector{}, err
-	}
-	gpuProcessEnabled := false
 	for _, id := range operations {
 		op, _ := domain.ReviewedCollectionOperation(id)
-		if op.Source == domain.CollectionSourceGPUProcess {
-			gpuProcessEnabled = true
-			if id != domain.OperationGPUProcessObservations {
-				return Collector{}, fmt.Errorf("GPU process operation has no installed typed executor")
-			}
-		}
 		if op.Source == domain.CollectionSourceSlurm {
 			if id != domain.OperationSlurmInventory && id != domain.OperationSlurmSnapshot {
 				return Collector{}, fmt.Errorf("slurm operation has no installed typed executor")
@@ -175,9 +162,6 @@ func LoadCollector() (Collector, error) {
 				}
 			}
 		}
-	}
-	if cfg.GPUProcessObservation.Enabled != gpuProcessEnabled {
-		return Collector{}, fmt.Errorf("GPU process observations must be enabled exactly when %s is configured", domain.OperationGPUProcessObservations)
 	}
 	for name, target := range map[string]*time.Duration{
 		"SHERLOCK_HEARTBEAT_INTERVAL": &cfg.HeartbeatInterval,
@@ -254,6 +238,9 @@ func loadCollectorOperations(rawOperations, rawLegacyCapabilities string) ([]dom
 			id := domain.CollectionOperationID(strings.TrimSpace(raw))
 			if id == "" {
 				return nil, nil, fmt.Errorf("SHERLOCK_COLLECTION_OPERATIONS contains an empty operation")
+			}
+			if id == domain.OperationGPUProcessObservations {
+				return nil, nil, fmt.Errorf("SHERLOCK_COLLECTION_OPERATIONS contains retired operation %q", id)
 			}
 			op, known := domain.ReviewedCollectionOperation(id)
 			if !known {

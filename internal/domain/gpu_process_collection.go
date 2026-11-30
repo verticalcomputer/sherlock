@@ -11,8 +11,8 @@ const GPUProcessCollectionSchema CollectionPayloadSchema = "sherlock.collection.
 // GPU process observations carry a process row and a host-stat row in one
 // bounded result. Keep the record budget below the general typed-collection
 // ceiling and reserve enough encoded-byte budget for every permitted record.
-// The byte estimate is deliberately conservative and is enforced at both the
-// desired-schedule and typed-plan boundaries.
+// The typed-plan decoder retains the original byte and record bounds for
+// historical results.
 const (
 	GPUProcessMaxRecords           = 4096
 	GPUProcessBaseBytes      int64 = 64 << 10

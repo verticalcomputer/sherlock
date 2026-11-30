@@ -22,6 +22,9 @@ var _ collectorcontrol.TypedCollectionOperations = (*CollectorControlStore)(nil)
 // EnqueueTypedCollectionWork uses the existing queue and idempotency namespace.
 // The operation ID occupies query_kind; v1 claims explicitly exclude typed plans.
 func (s *CollectorControlStore) EnqueueTypedCollectionWork(ctx context.Context, workID domain.WorkID, plan domain.CollectionPlan, availableAt, expiresAt time.Time) (bool, error) {
+	if plan.Operation == domain.OperationGPUProcessObservations {
+		return false, fmt.Errorf("GP-06e SSH polling has been retired")
+	}
 	if err := domain.ValidateCollectionPlan(plan); err != nil {
 		return false, err
 	}
@@ -91,6 +94,7 @@ func (s *CollectorControlStore) ClaimTypedWork(ctx context.Context, clusterID do
 	err = tx.QueryRow(ctx, `SELECT w.work_id, w.next_attempt FROM collector_work_items w
 		JOIN collector_capabilities cap ON cap.collector_id=$2 AND cap.capability=w.query_kind AND cap.version='1'
 		WHERE w.cluster_id=$1 AND w.typed_plan IS NOT NULL AND w.source_id=ANY($3)
+		  AND w.query_kind <> 'gpu.process_observations.v1'
 		  AND durable_work_claimable(w.work_id,$2)
 		  AND w.status IN ('AVAILABLE','LEASED') AND w.available_at<=clock_timestamp()
 		  AND w.work_expires_at>clock_timestamp() AND w.deadline>clock_timestamp()

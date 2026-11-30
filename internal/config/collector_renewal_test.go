@@ -12,7 +12,6 @@ func TestRenewalDoesNotLoadCollectionOrDiagnostics(t *testing.T) {
 	t.Setenv("SHERLOCK_CONTROL_CA_FILE", "/public/control.pem")
 	t.Setenv("SHERLOCK_COLLECTOR_TRANSPORT_AUTH_MODE", "direct_mtls")
 	t.Setenv("SHERLOCK_CLOUDFLARE_ACCESS_SERVICE_TOKEN_FILE", "")
-	t.Setenv("SHERLOCK_GPU_PROCESS_OBSERVATIONS_ENABLED", "true")
 	t.Setenv("SHERLOCK_COLLECTION_OPERATIONS", "not-an-operation")
 	t.Setenv("SHERLOCK_SLURM_NODE_MAP", "malformed")
 	t.Setenv("SHERLOCK_COMMAND_PACK_FILE", "/missing/expired-pack")

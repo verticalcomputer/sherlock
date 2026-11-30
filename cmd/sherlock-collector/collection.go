@@ -11,13 +11,10 @@ import (
 	prometheusadapter "github.com/verticalcomputer/sherlock/internal/adapters/prometheus"
 	slurmadapter "github.com/verticalcomputer/sherlock/internal/adapters/slurm"
 	"github.com/verticalcomputer/sherlock/internal/application"
-	gpuprocessexecution "github.com/verticalcomputer/sherlock/internal/collectorexecution/gpuprocess"
 	prometheusexecution "github.com/verticalcomputer/sherlock/internal/collectorexecution/prometheus"
 	slurmexecution "github.com/verticalcomputer/sherlock/internal/collectorexecution/slurm"
 	"github.com/verticalcomputer/sherlock/internal/config"
-	"github.com/verticalcomputer/sherlock/internal/diagnosticrunner"
 	"github.com/verticalcomputer/sherlock/internal/domain"
-	"github.com/verticalcomputer/sherlock/internal/gpussh"
 	"github.com/verticalcomputer/sherlock/internal/platform"
 )
 
@@ -25,7 +22,7 @@ import (
 // setting can install a runner or provide an executable or command string.
 func buildCollectionExecutors(cfg config.Collector, runner slurmadapter.Runner) (application.CollectionExecutor, *application.TypedCollectionRegistry, error) {
 	clock := platform.SystemClock{}
-	var legacyIDs, typedIDs, slurmIDs, gpuProcessIDs []domain.CollectionOperationID
+	var legacyIDs, slurmIDs []domain.CollectionOperationID
 	for _, id := range cfg.Operations {
 		op, known := domain.ReviewedCollectionOperation(id)
 		if !known {
@@ -37,11 +34,7 @@ func buildCollectionExecutors(cfg config.Collector, runner slurmadapter.Runner) 
 			if id != domain.OperationSlurmInventory && id != domain.OperationSlurmSnapshot {
 				return nil, nil, fmt.Errorf("slurm operation has no installed typed executor")
 			}
-			typedIDs = append(typedIDs, id)
 			slurmIDs = append(slurmIDs, id)
-		} else if op.Source == domain.CollectionSourceGPUProcess {
-			typedIDs = append(typedIDs, id)
-			gpuProcessIDs = append(gpuProcessIDs, id)
 		} else {
 			return nil, nil, fmt.Errorf("typed operation has no installed executor")
 		}
@@ -67,7 +60,6 @@ func buildCollectionExecutors(cfg config.Collector, runner slurmadapter.Runner) 
 		}
 	}
 	var typed *application.TypedCollectionRegistry
-	typedSources := make([]application.TypedCollectionSource, 0, 2)
 	if len(slurmIDs) > 0 {
 		if runner == nil {
 			commands := []string{"scontrol"}
@@ -85,7 +77,7 @@ func buildCollectionExecutors(cfg config.Collector, runner slurmadapter.Runner) 
 			return nil, nil, err
 		}
 		var executor *slurmexecution.Executor
-		if slices.Contains(typedIDs, domain.OperationSlurmSnapshot) {
+		if slices.Contains(slurmIDs, domain.OperationSlurmSnapshot) {
 			executor, err = slurmexecution.NewSnapshot(source, clock, slurmexecution.SnapshotConfig{ClusterID: domain.ClusterID(cfg.SlurmClusterID), SourceID: domain.SourceID(cfg.SlurmSourceID), SchedulerNamespace: domain.SchedulerNamespace(cfg.SlurmSchedulerNamespace), SchedulerCluster: cfg.SlurmSchedulerCluster, Nodes: cfg.SlurmNodes, TrustedCurrentJobVisibility: cfg.SlurmCurrentJobsComplete, TrustedAccountingVisibility: cfg.SlurmAccountingComplete, AccountingOverlap: cfg.SlurmAccountingOverlap})
 		} else {
 			executor, err = slurmexecution.New(source, clock, cfg.SlurmNodes)
@@ -93,34 +85,7 @@ func buildCollectionExecutors(cfg config.Collector, runner slurmadapter.Runner) 
 		if err != nil {
 			return nil, nil, err
 		}
-		typedSources = append(typedSources, application.TypedCollectionSource{ClusterID: domain.ClusterID(cfg.SlurmClusterID), SourceID: domain.SourceID(cfg.SlurmSourceID), Kind: domain.CollectionSourceSlurm, Operations: slurmIDs, Executor: executor})
-	}
-	if len(gpuProcessIDs) > 0 {
-		if err := gpussh.Require("gpu-process", cfg.ClusterID); err != nil {
-			return nil, nil, err
-		}
-		gpuCfg := cfg.GPUProcessObservation
-		nodes := make(map[domain.StableNodeID]gpuprocessexecution.NodeConfig, len(gpuCfg.Nodes))
-		for stable := range gpuCfg.Nodes {
-			nodes[stable] = gpuprocessexecution.NodeConfig{Node: &domain.EntityIdentity{ClusterID: domain.ClusterID(cfg.ClusterID), Kind: domain.EntityNode, NodeID: stable}, GPUs: gpuCfg.GPUs[stable], PhysicalOnly: gpuCfg.PhysicalOnly, CompleteComputeVisibility: gpuCfg.CompleteComputeVisibility}
-		}
-		source, sourceErr := gpuprocessexecution.NewAgentlessSource(gpuprocessexecution.AgentlessSourceConfig{
-			ClusterID: domain.ClusterID(cfg.ClusterID), SourceID: domain.SourceID(gpuCfg.SourceID), CommandPackFile: gpuCfg.CommandPackFile,
-			TrustRootsFile: gpuCfg.TrustRootsFile, RunnerVersion: gpuCfg.RunnerVersion,
-			SSHExecutable: diagnosticrunner.ExecutableIdentity{Path: gpuCfg.SSHExecutable, SHA256: gpuCfg.SSHExecutableSHA256}, KnownHostsFile: gpuCfg.SSHKnownHostsFile,
-			TargetAuthentication: gpuCfg.SSHTargetAuthentication, PolicyFile: gpuCfg.SSHPolicyFile, Nodes: gpuCfg.Nodes, GPUs: gpuCfg.GPUs,
-			CompleteComputeVisibility: gpuCfg.CompleteComputeVisibility, PhysicalOnly: gpuCfg.PhysicalOnly,
-		})
-		if sourceErr != nil {
-			return nil, nil, sourceErr
-		}
-		executor, execErr := gpuprocessexecution.New(source, clock, gpuprocessexecution.Config{ClusterID: domain.ClusterID(cfg.ClusterID), SourceID: domain.SourceID(gpuCfg.SourceID), Nodes: nodes})
-		if execErr != nil {
-			return nil, nil, execErr
-		}
-		typedSources = append(typedSources, application.TypedCollectionSource{ClusterID: domain.ClusterID(cfg.ClusterID), SourceID: domain.SourceID(gpuCfg.SourceID), Kind: domain.CollectionSourceGPUProcess, Operations: gpuProcessIDs, Executor: executor})
-	}
-	if len(typedSources) > 0 {
+		typedSources := []application.TypedCollectionSource{{ClusterID: domain.ClusterID(cfg.SlurmClusterID), SourceID: domain.SourceID(cfg.SlurmSourceID), Kind: domain.CollectionSourceSlurm, Operations: slurmIDs, Executor: executor}}
 		typed, err = application.NewTypedCollectionRegistry(domain.CollectionProtocolVersion, typedSources, clock)
 		if err != nil {
 			return nil, nil, err

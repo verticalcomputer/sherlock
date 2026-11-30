@@ -36,14 +36,3 @@ func TestGPUProcessDefinitionBoundedRead(t *testing.T) {
 		}
 	}
 }
-
-func TestGPUHostStatsDefinitionIsNarrowAndFixed(t *testing.T) {
-	id := ExecutableIdentity{Path: "/usr/bin/nvidia-smi", SHA256: strings.Repeat("b", 64)}
-	definition, err := GPUHostStatsDefinition(id)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if definition.ID != "gpu.host_stats" || definition.OutputSchema != "nvidia.host_stats.v1" || definition.RequiresPrivilege || len(definition.Parameters) != 0 || definition.Limits.TimeoutSeconds != 15 || definition.Limits.MaximumOutputBytes != 1<<20 || len(definition.Arguments) != 2 || definition.Arguments[0].Literal != "--query-gpu=uuid,temperature.gpu,power.draw,memory.used" {
-		t.Fatalf("host-stats definition exceeded its reviewed boundary: %#v", definition)
-	}
-}

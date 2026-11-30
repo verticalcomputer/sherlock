@@ -29,8 +29,6 @@ func TestPrometheusOnlyCollectorHasNoTypedOrSSHExecutor(t *testing.T) {
 		"SHERLOCK_COLLECTOR_CAPABILITIES":               "",
 		"SHERLOCK_BCM_ACCESS_TEST_ENABLED":              "false",
 		"SHERLOCK_BCM_ACCESS_TEST_EXTERNAL_WORKER":      "false",
-		"SHERLOCK_GPU_PROCESS_OBSERVATIONS_ENABLED":     "false",
-		"SHERLOCK_GPU_PROCESS_COMMAND_PACK_FILE":        "/synthetic/unused-gpu-pack.json",
 		"SHERLOCK_COMMAND_PACK_FILE":                    "/synthetic/unused-diagnostic-pack.json",
 		gpussh.PolicyEnvironment:                        "deny",
 		gpussh.Environment:                              "",
@@ -50,7 +48,7 @@ func TestPrometheusOnlyCollectorHasNoTypedOrSSHExecutor(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(cfg.Operations) != len(operations) || cfg.GPUProcessObservation.Enabled || cfg.BCMAccessTest.Enabled || cfg.BCMAccessTest.ExternalWorker {
+	if len(cfg.Operations) != len(operations) || cfg.BCMAccessTest.Enabled || cfg.BCMAccessTest.ExternalWorker {
 		t.Fatal("Prometheus-only collector enabled an unexpected role")
 	}
 	for _, op := range cfg.Operations {
@@ -65,7 +63,7 @@ func TestPrometheusOnlyCollectorHasNoTypedOrSSHExecutor(t *testing.T) {
 	if !gpussh.ExplicitDenyProfile() {
 		t.Fatal("missing explicit deny profile")
 	}
-	for _, role := range []string{"gpu-process", "diagnostics", "network-monitor", "network-readiness", "network-probe"} {
+	for _, role := range []string{"diagnostics", "network-monitor", "network-readiness", "network-probe"} {
 		if !errors.Is(gpussh.Require(role, cfg.ClusterID), gpussh.ErrBlocked) {
 			t.Fatalf("Prometheus-only collector authorized SSH role %s", role)
 		}
@@ -73,5 +71,9 @@ func TestPrometheusOnlyCollectorHasNoTypedOrSSHExecutor(t *testing.T) {
 	var out bytes.Buffer
 	if err := writeCollectionReadiness(&out, cfg, nil); err != nil || !strings.Contains(out.String(), `"ready":true`) {
 		t.Fatalf("offline Prometheus readiness failed: %v", err)
+	}
+	t.Setenv("SHERLOCK_COLLECTION_OPERATIONS", strings.Join(operations, ",")+",gpu.process_observations.v1")
+	if _, err := config.LoadCollector(); err == nil || !strings.Contains(err.Error(), "retired operation") {
+		t.Fatalf("collector accepted a retired GP-06e operation: %v", err)
 	}
 }

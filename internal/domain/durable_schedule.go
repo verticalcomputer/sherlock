@@ -20,7 +20,7 @@ func (g DurableExecution) Validate() error {
 		return fmt.Errorf("durable execution requires exact schedule and collector identity")
 	}
 	op, ok := ReviewedCollectionOperation(g.Operation)
-	if !ok || (op.Query == "" && g.Operation != OperationSlurmInventory && g.Operation != OperationSlurmSnapshot && g.Operation != OperationGPUProcessObservations) {
+	if !ok || (op.Query == "" && g.Operation != OperationSlurmInventory && g.Operation != OperationSlurmSnapshot) {
 		return fmt.Errorf("durable operation has no installed executor")
 	}
 	if op.Query != "" {
@@ -29,11 +29,7 @@ func (g DurableExecution) Validate() error {
 		}
 		return nil
 	}
-	maxNodes := 1024
-	if g.Operation == OperationGPUProcessObservations {
-		maxNodes = 16
-	}
-	if len(g.Nodes) == 0 || len(g.Nodes) > maxNodes {
+	if len(g.Nodes) == 0 || len(g.Nodes) > 1024 {
 		return fmt.Errorf("typed collection requires bounded configured nodes")
 	}
 	seen := map[StableNodeID]bool{}

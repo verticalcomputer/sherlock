@@ -44,6 +44,9 @@ func (s DesiredSchedule) Validate() error {
 	if !ok {
 		return fmt.Errorf("schedule requires a reviewed operation")
 	}
+	if s.Operation == OperationGPUProcessObservations && s.Enabled {
+		return fmt.Errorf("GP-06e SSH polling has been retired")
+	}
 	if s.Mode != SchedulingLegacy && s.Mode != SchedulingDurable {
 		return fmt.Errorf("schedule mode must be legacy or durable")
 	}
@@ -57,12 +60,6 @@ func (s DesiredSchedule) Validate() error {
 	}
 	if s.MaxTargets < 1 || s.MaxTargets > 10000 || s.MaxBytes < 1 || s.MaxBytes > 10<<20 || s.Priority < 0 || s.Priority > 100 || s.Revision < 0 {
 		return fmt.Errorf("invalid schedule limits, priority or revision")
-	}
-	if s.Operation == OperationGPUProcessObservations && (s.Interval < 5*time.Minute || s.Timeout > 2*time.Minute || s.MaxBytes < 1<<20 || s.MaxBytes > 2<<20 || s.MaxTargets > GPUProcessMaxRecords) {
-		return fmt.Errorf("GPU process polling requires a five-minute minimum interval, two-minute maximum occurrence and bounded output")
-	}
-	if s.Operation == OperationGPUProcessObservations && validateGPUProcessLimits(s.MaxTargets, s.MaxBytes) != nil {
-		return fmt.Errorf("GPU process polling requires a bounded record and byte budget")
 	}
 	return nil
 }

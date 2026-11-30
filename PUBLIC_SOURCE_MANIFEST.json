@@ -309,8 +309,8 @@
     {
       "executable": false,
       "path": "cmd/sherlock-collector/collection.go",
-      "sha256": "c363c78ae75c42873f4d2eb974f33127018e7a7b3116c5c04dd2e1bdf9300ade",
-      "size": 7866
+      "sha256": "b258f945ac8605aebe96b91385aae91aa73a5ed13749c6b4b5b4f74d1167948c",
+      "size": 5477
     },
     {
       "executable": false,
@@ -363,8 +363,8 @@
     {
       "executable": false,
       "path": "cmd/sherlock-collector/network_monitor_test.go",
-      "sha256": "9bb031e76d3875686ba3ed87ebc3abef94fd00d07f020de455403a2a502058de",
-      "size": 3794
+      "sha256": "6475d3592dacd0077fdfb215d15b76f88b2f57d30d8a660f2eb008f5ab4146a8",
+      "size": 3234
     },
     {
       "executable": false,
@@ -375,14 +375,14 @@
     {
       "executable": false,
       "path": "cmd/sherlock-collector/prometheus_only_test.go",
-      "sha256": "1e8a56a2c4c5c2f148b9091fdfad2f424dcc003308c3b0756d404d39df1d88da",
-      "size": 3444
+      "sha256": "6a36afc36bf627d5e56cd3d8bf238fc197d5043d3fccf1065654bea8c6291891",
+      "size": 3530
     },
     {
       "executable": false,
       "path": "cmd/sherlock-collector/prometheus_upload.go",
-      "sha256": "da19335022d5db39720cbd8b87bb857b416935546902390ca298e6a38d578779",
-      "size": 5260
+      "sha256": "7f9dc056c3391ce2556be064cd37b607a52ae789e13be231a5d8dcf035a95e9e",
+      "size": 5223
     },
     {
       "executable": false,
@@ -1083,8 +1083,8 @@
     {
       "executable": false,
       "path": "docs/knowledge.json",
-      "sha256": "3b40ec53c33e09f325600a6d3584a3d31b92f351a738148f601b3ba382cda1de",
-      "size": 8639
+      "sha256": "4c74371b87828fae7da567bc703a4f23a05736bac56909e59bb3a294b7d50568",
+      "size": 8414
     },
     {
       "executable": false,
@@ -1113,8 +1113,8 @@
     {
       "executable": false,
       "path": "docs/reference/telemetry/overview.md",
-      "sha256": "725db2b5f9d5534d8074d479668a7f4328afa4901bcb38a2694fcc52923cc80d",
-      "size": 9216
+      "sha256": "ce61da1bddcfc8d01c4e8222bfb5195eb7eaa05ccb03f0b52044864b4a540d4f",
+      "size": 9292
     },
     {
       "executable": false,
@@ -1143,8 +1143,8 @@
     {
       "executable": false,
       "path": "implementation.md",
-      "sha256": "79e2c67704dcc86bf648a695809971104609e6cd8c5d858f34fcbcd10a4ee003",
-      "size": 3575
+      "sha256": "c954777834945aa4a3344bf5241172d99734df2b50980698e2449296870a24a3",
+      "size": 3952
     },
     {
       "executable": false,
@@ -1181,54 +1181,6 @@
       "path": "internal/adapters/coolingprofile/reader_test.go",
       "sha256": "be19ee0dd27737932e0701e60c1456be29fe44b6e847675443974751b64401c8",
       "size": 3748
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/host_stats.go",
-      "sha256": "443023763a361439ca14273cf3a3bade224186283340dee39dc2ebd040cbfd95",
-      "size": 2013
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/host_stats_test.go",
-      "sha256": "c8b9bdb0bc09a626a6588aba30ce0afc3a8f7a13517f09e9ef5e82fadcb483ad",
-      "size": 868
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/normalize.go",
-      "sha256": "fe413d695de9ed5e1204cdc22d73c3535a04f658a5962efd4ca566925be8c3ae",
-      "size": 17945
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/normalize_test.go",
-      "sha256": "573ada97d890eb2d49c8aa412cb63c5fed5e70bd02118ee37377b54893278c07",
-      "size": 14502
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/testdata/synthetic-v1/42.stat",
-      "sha256": "71dfbca19cd5e65e56815423c9e1c888ebcca8e20b418ab1077ed90df5d7c095",
-      "size": 143
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/testdata/synthetic-v1/43.stat",
-      "sha256": "790312fc664b0ee6cbb70007c744e96c727668d48c4bdb1f9e2add666b9f2e4b",
-      "size": 126
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/testdata/synthetic-v1/README.md",
-      "sha256": "c85e2939eab824a76195fab017f35d1b2f8a2f89c7fe62ea54affec9ff29e1cb",
-      "size": 1327
-    },
-    {
-      "executable": false,
-      "path": "internal/adapters/gpuprocess/testdata/synthetic-v1/compute.csv",
-      "sha256": "6f17e735495162af7c9e3ee93aab70d54aa01ef47a4ba82dd6fc54ad3e0a110d",
-      "size": 110
     },
     {
       "executable": false,
@@ -3122,30 +3074,6 @@
     },
     {
       "executable": false,
-      "path": "internal/collectorexecution/gpuprocess/agentless_source.go",
-      "sha256": "92fd6f5bbfe8bc74f8c0c461f9d3909a7102397f8e4df0f4b440bd97387aeee6",
-      "size": 9992
-    },
-    {
-      "executable": false,
-      "path": "internal/collectorexecution/gpuprocess/agentless_source_test.go",
-      "sha256": "a384bdd1fcac9dc40ada4291d2c00178889f1b73ad44ff9d719a54b2d65c1b28",
-      "size": 2729
-    },
-    {
-      "executable": false,
-      "path": "internal/collectorexecution/gpuprocess/executor.go",
-      "sha256": "b30386329f13621fb29123ffbc670ff487c3ae1720cc8c6cc4aec0de8fa3754e",
-      "size": 9791
-    },
-    {
-      "executable": false,
-      "path": "internal/collectorexecution/gpuprocess/executor_test.go",
-      "sha256": "1066a6ccbb1c18980e64ebf263423fe25bd90282eaab806f3ec2f9796fe6e7f2",
-      "size": 5385
-    },
-    {
-      "executable": false,
       "path": "internal/collectorexecution/prometheus/cooling_upload.go",
       "sha256": "2385998782e544338fc7b2efd0c9e4296d64a35ff9c19e43c1a225dacd20238c",
       "size": 3974
@@ -3447,14 +3375,14 @@
     {
       "executable": false,
       "path": "internal/commandpack/gpu_process.go",
-      "sha256": "ff1a07fb4d88501fd6bb4c2f3f737c1b46678ac6b47a14c685c9627237b14740",
-      "size": 2497
+      "sha256": "2aaf7433423f94f9d2b7de687f4e4e3d41c9609b6de2b6ee92bfb4dc8594f0ab",
+      "size": 1272
     },
     {
       "executable": false,
       "path": "internal/commandpack/gpu_process_test.go",
-      "sha256": "8cbb7ba04d5a46935029d98d30f899f4025f4f5d926ac6886ce7ab6118799d2c",
-      "size": 2212
+      "sha256": "2b3e7b3c96daaa7167be784626ff024e94dcb8d7c85ac2019a7b63ae17501e74",
+      "size": 1507
     },
     {
       "executable": false,
@@ -3471,13 +3399,13 @@
     {
       "executable": false,
       "path": "internal/commandpack/pilot.go",
-      "sha256": "828955bceba931ba4fed74a934f093a17cf89f6568dabc69d997ef73a4dc3ae8",
-      "size": 9366
+      "sha256": "d780306b3b5d5f30c43130787edfe7c4467bba33efe6543f82daeb042532cd5a",
+      "size": 9238
     },
     {
       "executable": false,
       "path": "internal/commandpack/pilot_test.go",
-      "sha256": "fbba7678dc83bee9861b3113bb3f26ef27bce43fc0ee04c12257058980acb86d",
+      "sha256": "642e45c3df9bd8d333c13127f8aec60a32a408d0603fbc75ba542674ee0c109f",
       "size": 13931
     },
     {
@@ -3489,8 +3417,8 @@
     {
       "executable": false,
       "path": "internal/commandpack/testdata/pilot-summary.json",
-      "sha256": "0fcde0ca2062d8b2717d3f7bb63613203cc436c0da25fdb6d4a2db2cdcce5efb",
-      "size": 3000
+      "sha256": "77dc25aae4bd3312812af4d3ac3aaa868d8d5c4904fc31531d1c622b74c3b39a",
+      "size": 2704
     },
     {
       "executable": false,
@@ -3579,8 +3507,8 @@
     {
       "executable": false,
       "path": "internal/config/collector.go",
-      "sha256": "b269f4acbf241aa5be2b602e48c003eb35d89474c5e2b2a0514d0af3115c2e43",
-      "size": 17651
+      "sha256": "30ea95ac25d992b4ed467491f83679c454d449e82c6611aa2c5aa3a6463570d8",
+      "size": 16981
     },
     {
       "executable": false,
@@ -3591,8 +3519,8 @@
     {
       "executable": false,
       "path": "internal/config/collector_renewal_test.go",
-      "sha256": "27572f506535822daad1d4345bcc04ddfad18331339af50ad2fede47b5e80994",
-      "size": 1106
+      "sha256": "0457e5e87fc4e72ed79c559dfc15472c29228140ae4665678df822e2ee1a7b9c",
+      "size": 1043
     },
     {
       "executable": false,
@@ -3665,18 +3593,6 @@
       "path": "internal/config/dotenv_test.go",
       "sha256": "b42a0eb727c81fa61513ddb1375d8e069e01e115e271699ec4b9364cd4b5648a",
       "size": 2116
-    },
-    {
-      "executable": false,
-      "path": "internal/config/gpu_process.go",
-      "sha256": "2d3532316bde4b8a9727b78cda3fabddfc450c80e8f73e28c66bfbe85045c4b5",
-      "size": 6896
-    },
-    {
-      "executable": false,
-      "path": "internal/config/gpu_process_test.go",
-      "sha256": "c38ae944f3602eaac2af8e42b7aa92516381e13acfaa6f43122ac9bc9b8a47b8",
-      "size": 2760
     },
     {
       "executable": false,
@@ -3825,8 +3741,8 @@
     {
       "executable": false,
       "path": "internal/diagnosticrunner/agentless_ssh.go",
-      "sha256": "437dd90a351158dc5daf45a2d9d776e99d148af7fb657ef8dd47dc76edc9c2ca",
-      "size": 15256
+      "sha256": "1f121acd009fa0a5f5825e6f51c83deb74352718355b04f85053d3431ebed79a",
+      "size": 15220
     },
     {
       "executable": false,
@@ -4005,8 +3921,8 @@
     {
       "executable": false,
       "path": "internal/domain/collector_operations.go",
-      "sha256": "dff8419823354f8d41a1afc0612e0f4a02e5ea1aa98bec3a45ac96b615c7fcf3",
-      "size": 6515
+      "sha256": "35a73a07b07f021281d896ec93ebf22d5cbad6ff82fc8e8f9c7b87148c23b753",
+      "size": 6595
     },
     {
       "executable": false,
@@ -4125,14 +4041,8 @@
     {
       "executable": false,
       "path": "internal/domain/durable_schedule.go",
-      "sha256": "45423aca238a9175602e51bb32edd1b7d4c8360fc58d7d5731931dc7c9f893d9",
-      "size": 2748
-    },
-    {
-      "executable": false,
-      "path": "internal/domain/durable_schedule_test.go",
-      "sha256": "6d01892052516dc421db6a8073cb60aa71974ee5d099ddd6a2cb2f68afcc9c43",
-      "size": 896
+      "sha256": "3bcfe9be30a4e603a6d9f7751eb5945370006aff296f2494d37f34faae650fba",
+      "size": 2604
     },
     {
       "executable": false,
@@ -4203,8 +4113,8 @@
     {
       "executable": false,
       "path": "internal/domain/gpu_process_collection.go",
-      "sha256": "6042307f13c5910f66e6d8e2deb48dfdff387318994f3a5e7a5f6da992f78f01",
-      "size": 5891
+      "sha256": "fc49651ff52b2961fd87ec98b3a3be13787321f8630bf7e0363b87bf5bba5091",
+      "size": 5863
     },
     {
       "executable": false,
@@ -4293,14 +4203,8 @@
     {
       "executable": false,
       "path": "internal/domain/schedule.go",
-      "sha256": "a0cef61463316077a3d6eee518f0a41eed0b2f0292af583365ccdfb824a22acf",
-      "size": 2372
-    },
-    {
-      "executable": false,
-      "path": "internal/domain/schedule_gpu_process_test.go",
-      "sha256": "ff26e0c8617d6dc901fd3be86050e73495ced019c8ccb2be92088aa8a90501f5",
-      "size": 1378
+      "sha256": "70a360d2a7ee9680963ae104cfd5be3bf39939e0e4aa23304f02ee61ec1bf90e",
+      "size": 1965
     },
     {
       "executable": false,
@@ -5373,8 +5277,8 @@
     {
       "executable": false,
       "path": "internal/store/postgres/collector_typed.go",
-      "sha256": "9bbc7d110c7ce57625503805004a41492cda4e8225dc7a7463546a9ea9b71c30",
-      "size": 20665
+      "sha256": "322382b06c4b25ff3287f935ba8d312c4d8ce3fe165be5b4d9644bc87d86627c",
+      "size": 20851
     },
     {
       "executable": false,
@@ -5469,8 +5373,8 @@
     {
       "executable": false,
       "path": "internal/store/postgres/durable_schedules.go",
-      "sha256": "de434305cec41cbe373be9541c27b0eedb4e3f6dcf2bf863218cec6972ec1b2d",
-      "size": 13369
+      "sha256": "10486dbfa7105765366e0e645dafceda2ff5e15c28526ffedc79970b02c5cfd5",
+      "size": 13123
     },
     {
       "executable": false,
@@ -5523,8 +5427,8 @@
     {
       "executable": false,
       "path": "internal/store/postgres/gp06e_gpu_process_integration_test.go",
-      "sha256": "c44ab87819f7f111fa90095778e3e22f5c7bba80e058b16443e5ce424fad8d50",
-      "size": 10523
+      "sha256": "7fd564a34cab643e4f6c4ee1978078c0235257bad1c2872debae953a9e905afa",
+      "size": 8562
     },
     {
       "executable": false,
@@ -6177,8 +6081,8 @@
     {
       "executable": false,
       "path": "internal/store/postgres/schedules.go",
-      "sha256": "13aaa15b8feb456de9f0e13698dfe9236a20594689fe59d3b36256bc44e440f2",
-      "size": 7320
+      "sha256": "6fb53fae2acd2fb38ee7e036ea6d81ac3c451909beea5cdb109aed3700df485c",
+      "size": 7474
     },
     {
       "executable": false,
@@ -7832,9 +7736,21 @@
     },
     {
       "executable": false,
+      "path": "migrations/000095_retire_gp06e_polling.down.sql",
+      "sha256": "dae7ffec0f84d42d7ea28930f7c78ead5622358bc658e0c7d959c978bf677761",
+      "size": 130
+    },
+    {
+      "executable": false,
+      "path": "migrations/000095_retire_gp06e_polling.up.sql",
+      "sha256": "584833c23f67b2c3f57bca6eccce0c0599df26bc1d7a101b899740c43f79acac",
+      "size": 333
+    },
+    {
+      "executable": false,
       "path": "next.md",
-      "sha256": "6691abcbe35cdb88d10131b91970158cb8aa26487e8eba29499f8d5b8ba1dd1a",
-      "size": 7098
+      "sha256": "24373c051cf8b81c8d8f6c5a88ff525bd7b10fe4a333553eb363642041fc1a52",
+      "size": 7165
     },
     {
       "executable": false,
@@ -8067,7 +7983,7 @@
     {
       "executable": false,
       "path": "scripts/verify-collector-release.py",
-      "sha256": "3bf0975717b2cd9b87e1b1c0e0b6ad4f6f5d3f69f2e45791a202d33deb5f1f46",
+      "sha256": "3d281debe1282f51bbdd275b1a9fa7559b72fd58ca7703a968ab7fc910337267",
       "size": 16457
     },
     {

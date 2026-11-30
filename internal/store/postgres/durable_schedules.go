@@ -155,8 +155,7 @@ func (s *CollectionStore) AdmitDueSchedule(ctx context.Context, policy domain.Du
  ELSE '' END AS reason) quota
  WHERE d.enabled AND d.mode='durable' AND st.next_due_at<=clock_timestamp() AND cl.removed_at IS NULL
  AND ((d.legacy_query_kind IS NOT NULL AND src.kind='prometheus' AND c.protocol_min<=1 AND c.protocol_max>=1)
- OR (d.operation IN ('slurm.inventory.v1','slurm.snapshot.v1') AND src.kind='slurm' AND c.protocol_min<=2 AND c.protocol_max>=2 AND jsonb_array_length(e.nodes) BETWEEN 1 AND d.max_targets)
- OR (d.operation='gpu.process_observations.v1' AND src.kind='gpu_process' AND c.protocol_min<=2 AND c.protocol_max>=2 AND jsonb_array_length(e.nodes) BETWEEN 1 AND LEAST(d.max_targets,16)))
+ OR (d.operation IN ('slurm.inventory.v1','slurm.snapshot.v1') AND src.kind='slurm' AND c.protocol_min<=2 AND c.protocol_max>=2 AND jsonb_array_length(e.nodes) BETWEEN 1 AND d.max_targets))
  AND c.status='ACTIVE' AND c.last_heartbeat_at>clock_timestamp()-interval '2 minutes'
  AND (c.identity_not_after IS NULL OR c.identity_not_after>clock_timestamp())
  AND (d.legacy_query_kind IS NULL OR d.source_id=ANY(c.reported_source_ids))
@@ -183,7 +182,7 @@ func (s *CollectionStore) AdmitDueSchedule(ctx context.Context, policy domain.Du
 		return out, false, err
 	}
 	op, ok := domain.ReviewedCollectionOperation(d.Operation)
-	if !ok || (op.Query == "" && d.Operation != domain.OperationSlurmInventory && d.Operation != domain.OperationSlurmSnapshot && d.Operation != domain.OperationGPUProcessObservations) {
+	if !ok || (op.Query == "" && d.Operation != domain.OperationSlurmInventory && d.Operation != domain.OperationSlurmSnapshot) {
 		return out, false, fmt.Errorf("durable operation is not executable")
 	}
 	var now time.Time
