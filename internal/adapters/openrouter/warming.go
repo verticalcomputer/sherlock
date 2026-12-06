@@ -14,7 +14,7 @@ import (
 )
 
 const endpoint = "https://openrouter.ai/api/alpha/decisions"
-const model = "liquid/d1.2-ultra"
+const model = "liquid/d1.3-ultra"
 const sizeLimit = 64 << 10
 
 type Provider struct {

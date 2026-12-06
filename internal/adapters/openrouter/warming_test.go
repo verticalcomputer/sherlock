@@ -23,11 +23,11 @@ func TestDecisionContract(t *testing.T) {
 	}
 	const input = `{"rows":[[0,66,500,null]]}`
 	for _, tc := range []struct{ name, reply, want string }{
-		{"notify", `{"model":"liquid/d1.2-ultra-20261116","answers":{"action":{"type":"choice","choice":"NOTIFY","confidence":0.5}}}`, "NOTIFY"},
-		{"watch", `{"model":"liquid/d1.2-ultra","answers":{"action":{"type":"choice","choice":"WATCH"}}}`, "WATCH"},
-		{"wrong model", `{"model":"other","answers":{"action":{"type":"choice","choice":"NOTIFY"}}}`, ""},
-		{"duplicate", `{"model":"liquid/d1.2-ultra","answers":{"action":{"type":"choice","choice":"WATCH","choice":"NOTIFY"}}}`, ""},
-		{"invalid choice", `{"model":"liquid/d1.2-ultra","answers":{"action":{"type":"choice","choice":"YES"}}}`, ""},
+		{"notify", `{"model":"liquid/d1.3-ultra-20261130","answers":{"action":{"type":"choice","choice":"NOTIFY","confidence":0.5}}}`, "NOTIFY"},
+		{"watch", `{"model":"liquid/d1.3-ultra","answers":{"action":{"type":"choice","choice":"WATCH"}}}`, "WATCH"},
+		{"previous model", `{"model":"liquid/d1.2-ultra","answers":{"action":{"type":"choice","choice":"NOTIFY"}}}`, ""},
+		{"duplicate", `{"model":"liquid/d1.3-ultra","answers":{"action":{"type":"choice","choice":"WATCH","choice":"NOTIFY"}}}`, ""},
+		{"invalid choice", `{"model":"liquid/d1.3-ultra","answers":{"action":{"type":"choice","choice":"YES"}}}`, ""},
 		{"error", `{"error":{"message":"failed"}}`, ""},
 		{"too large", strings.Repeat(" ", sizeLimit+1), ""},
 	} {
@@ -48,7 +48,7 @@ func TestDecisionContract(t *testing.T) {
 					t.Fatal(err)
 				}
 				action := req.Questions["action"]
-				if req.Model != model || string(req.State) != input || action.Type != "choice" || action.Instructions != warmingInstructions || len(action.Criteria) != 2 || action.Criteria["WATCH"] == "" || action.Criteria["NOTIFY"] == "" {
+				if req.Model != "liquid/d1.3-ultra" || string(req.State) != input || action.Type != "choice" || action.Instructions != warmingInstructions || len(action.Criteria) != 2 || action.Criteria["WATCH"] == "" || action.Criteria["NOTIFY"] == "" {
 					t.Fatal("incorrect decision contract")
 				}
 				return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(tc.reply))}, nil
@@ -91,7 +91,7 @@ func TestSuspectedReviewUsesPeerInstructions(t *testing.T) {
 		if req.Questions["action"].Instructions != warmingInstructions+suspectedInstructions {
 			t.Fatal("missing suspected cooling instructions")
 		}
-		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"model":"liquid/d1.2-ultra","answers":{"action":{"type":"choice","choice":"WATCH"}}}`))}, nil
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"model":"liquid/d1.3-ultra","answers":{"action":{"type":"choice","choice":"WATCH"}}}`))}, nil
 	})
 	got, _, err := p.TriageWarming(context.Background(), []byte(`{"review_kind":"cooling_suspected","rows":[]}`))
 	if err != nil || got != "WATCH" {

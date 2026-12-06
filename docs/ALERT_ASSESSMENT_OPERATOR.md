@@ -461,7 +461,7 @@ be stopped or the application rolled back.
 Apply migrations through 93 before running this evaluator. Set `warming_triage`
 to `true` in the outer production enrollment at a new revision to select this
 route. Stop older evaluator binaries for this enrollment before opting in, since
-they do not recognize the review flag. Supply the evaluator with an OpenRouter credential through `OPENROUTER_API_KEY` and allow HTTPS to `openrouter.ai`. The worker calls the Decisions API with the fixed model `liquid/d1.2-ultra`.
+they do not recognize the review flag. Supply the evaluator with an OpenRouter credential through `OPENROUTER_API_KEY` and allow HTTPS to `openrouter.ai`. The worker calls the Decisions API with the fixed model `liquid/d1.3-ultra`.
 The option applies to newly opened occurrences. Previously admitted notices
 and follow-ups on existing occurrences retain their original delivery policy.
 Check outstanding intents before enabling the new revision. Older enrollments
